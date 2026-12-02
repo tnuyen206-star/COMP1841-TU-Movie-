@@ -1,0 +1,129 @@
+* {margin: 0; padding: 0; }
+
+
+body {font-family: Arial, Helvetica, Sans-serif; }
+header {display: block;  background-color: #3cbc8d; padding: 20px; border-bottom: 5px solid #757575;}
+h1 {font-weight: normal; padding: 1.5em; color: white; text-shadow: 1px 1px 0px #444; width: 1000px; margin: auto;}
+
+nav {background-color: #443A5C;}
+
+nav a {color: white; text-decoration: none;}
+nav a:hover {color: #ddd;}
+nav ul {display: table; width: 1000px; margin: auto;}
+nav li {display: table-cell; text-align: center; padding: 1em;}
+
+main {overflow: auto; min-height: 30vh; background-color: #f7f7f7; width: 1000px; margin: auto; box-shadow: -1000px 0 0 #f7f7f7, 1000px 0 0 #f7f7f7; padding-top: 20px;}
+
+footer {padding: 1em; background-color: #FFC9A7 ; font-size: 0.8em;}
+
+p {margin-bottom: 1em;}
+
+body {font-size: 1.2em; font-family: arial, helvetica, sans-serif}
+input, label, select, textarea {float: left; width: 15em; margin-bottom: 1em;  padding: 0.5em;}
+label {clear: left; padding: 0; margin: 0;}
+input[type="submit"] {margin-left: 15em; width: auto; padding: 0.5em 1em; clear: both; font-size: 1em;}
+form {overflow: auto; clear: both; display: block;}
+
+blockquote {display: table; margin-bottom: 1em; border-bottom: 1px solid #ccc; padding: 0.5em; }
+blockquote p {display: table-cell; width: 70%; vertical-align: top;}
+blockquote form {  display: table-cell; width: 10%;}
+
+.errors {padding: 1em; border: 1px solid red; background-color: lightyellow; color: red; margin-bottom: 1em; overflow: auto;}
+.errors ul {margin-left: 1em;}
+
+form p {clear: both;}
+input[type="checkbox"] {float: left; clear: left; width: auto; margin-right: 10px;}
+input[type="checkbox"] + label {clear: right;}
+
+.jokelist {display: table;}
+.categories {display: table-cell; width: 20%; background-color: #333; padding: 1em; list-style-type: none;}
+.categories a {color: white; text-decoration: none;}
+.categories li {margin-bottom: 1em;}
+.jokelist .jokes {display: table-cell; padding: 1em;}
+
+.currentpage:before { content: "["; }
+.currentpage:after { content: "]"; }
+
+/* Nút Delete: màu be, viền nâu */
+.delete-btn {
+    background-color: beige; /* #F5F5DC */
+    border: 2px solid brown; /* #8B4513 */
+    color: #5D4037;
+    padding: 0.5em 1em;
+    margin-left: 1em;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    width: auto;
+}
+.delete-btn:hover {
+    background-color: #E8E0B8;
+    border-color: #5D4037;
+}
+
+/* Bảng danh sách tác giả */
+.author-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1.5em;
+    background-color: #fff;
+}
+.author-table th, .author-table td {
+    border: 1px solid #ccc;
+    padding: 0.6em 0.8em;
+    text-align: left;
+    vertical-align: middle;
+}
+.author-table th {
+    background-color: #443A5C;
+    color: #fff;
+}
+.author-table tr:nth-child(even) td {
+    background-color: #f2f2f2;
+}
+.author-table form {
+    overflow: visible;
+}
+
+
+/* User Greeting & Navigation Extras */
+.user-greeting {
+    color: #FFD166;
+    font-weight: bold;
+    display: inline-block;
+}
+
+/* Alert Messages */
+.alert {
+    padding: 0.8em 1.2em;
+    margin-bottom: 1.2em;
+    border-radius: 4px;
+    font-size: 0.95em;
+    clear: both;
+}
+.alert-info {
+    background-color: #d1ecf1;
+    color: #0c5460;
+    border: 1px solid #bee5eb;
+}
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+.alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* Admin Area header override */
+#admin {
+    background-color: #2b547e;
+}
+.admin-subtitle {
+    width: 1000px;
+    margin: auto;
+    color: #e6eef8;
+    padding-left: 1.8em;
+}
