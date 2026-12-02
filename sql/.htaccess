@@ -1,0 +1,2 @@
+# Deny direct public HTTP access to database SQL scripts and dumps
+Require all denied

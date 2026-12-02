@@ -1,0 +1,1130 @@
+/* ==========================================================================
+   Harry Potter Movie Detail UI & Trending Extensions (Pinterest Style)
+   ========================================================================== */
+
+/* Full-Bleed Ambient Hero Banner ("Bự ra hết và mờ mờ ở dưới") */
+.hp-hero-banner {
+  position: relative;
+  width: 100vw;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  min-height: clamp(520px, 66vh, 720px);
+  margin-top: 0;
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background-color: var(--bg);
+  background-position: center 22%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  overflow: hidden;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Seamless misty/ambient fade into page background (Pinterest Harry Potter style) */
+.hp-hero-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    /* Bottom ambient gradient fade - dissolves characters smoothly into the background */
+    linear-gradient(to bottom,
+      rgba(13, 17, 23, 0.08) 0%,
+      rgba(13, 17, 23, 0.22) 35%,
+      rgba(23, 23, 25, 0.58) 60%,
+      rgba(23, 23, 25, 0.92) 82%,
+      var(--bg) 100%
+    ),
+    /* Left subtle vignette so text and controls remain readable */
+    linear-gradient(to right,
+      rgba(15, 17, 22, 0.85) 0%,
+      rgba(15, 17, 22, 0.4) 45%,
+      transparent 100%
+    ),
+    /* Subtle radial glow */
+    radial-gradient(circle at 75% 30%, rgba(20, 35, 60, 0.28) 0%, transparent 65%);
+  z-index: 2;
+}
+
+/* Atmospheric bottom blur mist (the exact effect circled in red) */
+.hp-hero-banner::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 220px;
+  pointer-events: none;
+  background: linear-gradient(to bottom,
+    transparent 0%,
+    rgba(23, 23, 25, 0.45) 45%,
+    var(--bg) 100%
+  );
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 65%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 65%);
+  z-index: 3;
+}
+
+.hp-hero-inner {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 32px 55px;
+}
+
+.hp-hero-content {
+  position: relative;
+  max-width: 760px;
+}
+
+.hp-movie-container {
+  position: relative;
+  z-index: 6;
+  width: 100%;
+  max-width: 1180px;
+  margin: -35px auto 0;
+  padding: 0 24px 48px;
+}
+
+.hp-hero-title {
+  font-family: var(--serif);
+  font-size: clamp(34px, 4.8vw, 56px);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #fff;
+  margin: 0 0 14px;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.7);
+  letter-spacing: -0.5px;
+}
+
+.hp-hero-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 24px;
+}
+
+.hp-hero-meta .sep {
+  opacity: 0.5;
+  font-weight: 400;
+}
+
+.hp-hero-badge {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.hp-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.hp-btn-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #11141a;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 11px 26px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.hp-btn-play:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #111;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(231, 185, 103, 0.35);
+}
+
+.hp-btn-trailer {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 11px 24px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.hp-btn-trailer:hover {
+  background: rgba(255, 255, 255, 0.22);
+  transform: translateY(-2px);
+}
+
+/* Info Header Badge */
+.hp-info-header {
+  margin-bottom: 22px;
+}
+
+.hp-info-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.5px;
+}
+
+/* Three-Column Info Grid */
+.hp-info-grid {
+  display: grid;
+  grid-template-columns: 240px minmax(320px, 1fr) 280px;
+  gap: 36px;
+  align-items: start;
+}
+
+/* Left: Poster & Favs */
+.hp-poster-card {
+  width: 100%;
+}
+
+.hp-poster-img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+  display: block;
+}
+
+.hp-poster-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.hp-fav-toggle-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.hp-fav-toggle-btn:hover {
+  background: rgba(231, 185, 103, 0.15);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.hp-fav-toggle-btn.is-active {
+  background: linear-gradient(135deg, #d4af37, #aa7c11);
+  color: #111;
+  border-color: transparent;
+}
+
+.hp-heart-round-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.hp-heart-round-btn:hover {
+  border-color: #e04848;
+  color: #e04848;
+}
+
+.hp-heart-round-btn.is-active {
+  background: rgba(224, 72, 72, 0.18);
+  border-color: #e04848;
+  color: #e04848;
+}
+
+.hp-heart-round-btn svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+}
+
+.hp-heart-round-btn.is-active svg {
+  fill: #e04848;
+}
+
+.hp-poster-stars {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.hp-poster-stars .star-svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Middle: Metadata Details */
+.hp-meta-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hp-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.hp-field-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.55);
+  letter-spacing: 0.3px;
+}
+
+[data-theme="light"] .hp-field-label {
+  color: #666;
+}
+
+.hp-field-title {
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+  margin: 0;
+}
+
+.hp-field-text {
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink);
+  margin: 0;
+}
+
+.hp-genre-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.hp-genre-pill {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--ink);
+}
+
+[data-theme="light"] .hp-genre-pill {
+  background: rgba(0, 0, 0, 0.05);
+  border-color: rgba(0, 0, 0, 0.15);
+}
+
+.hp-field-desc {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 8px 0 0;
+}
+
+/* Right: Score Gauge & Vinyl Soundtrack */
+.hp-score-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  padding: 6px 0;
+}
+
+.hp-circular-gauge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.hp-dial-svg-wrap {
+  position: relative;
+  width: 140px;
+  height: 140px;
+}
+
+.hp-dial-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.hp-dial-track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.1);
+  stroke-width: 8;
+}
+
+[data-theme="light"] .hp-dial-track {
+  stroke: rgba(0, 0, 0, 0.1);
+}
+
+.hp-dial-progress {
+  fill: none;
+  stroke: #4ade80;
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 263.89;
+  transition: stroke-dashoffset 1s ease-out;
+  filter: drop-shadow(0 0 6px rgba(74, 222, 128, 0.4));
+}
+
+.hp-dial-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.hp-dial-star {
+  color: #facc15;
+  font-size: 14px;
+  line-height: 1;
+  margin-bottom: 2px;
+}
+
+.hp-dial-number {
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.hp-dial-sub {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.hp-dial-note {
+  font-size: 11.5px;
+  font-style: italic;
+  color: var(--muted);
+  margin: 6px 0 0;
+}
+
+/* Vinyl Soundtrack Graphic */
+.hp-vinyl-container {
+  position: relative;
+  width: 190px;
+  height: 140px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  margin-top: 6px;
+}
+
+.hp-vinyl-container:hover {
+  transform: scale(1.04);
+}
+
+.hp-vinyl-sleeve {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 125px;
+  height: 125px;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  z-index: 2;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: #111;
+}
+
+.hp-vinyl-sleeve img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hp-vinyl-record {
+  position: absolute;
+  left: 55px;
+  top: 5px;
+  width: 115px;
+  height: 115px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #080808 0%, #151515 25%, #050505 45%, #222222 65%, #0a0a0a 100%);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hp-vinyl-container:hover .hp-vinyl-record {
+  transform: translateX(18px) rotate(45deg);
+}
+
+.hp-vinyl-record::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.04) inset,
+              0 0 0 14px rgba(255, 255, 255, 0.04) inset,
+              0 0 0 22px rgba(255, 255, 255, 0.03) inset;
+}
+
+.hp-vinyl-label {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #d4af37;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #222;
+  box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.4);
+}
+
+.hp-vinyl-hole {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #000;
+}
+
+.hp-vinyl-label-text {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .hp-info-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .hp-meta-col {
+    min-width: 0;
+  }
+  .hp-poster-card {
+    max-width: 260px;
+    margin: 0 auto;
+  }
+  .hp-score-col {
+    flex-direction: row;
+    justify-content: space-around;
+    width: 100%;
+  }
+  .hp-hero-banner {
+    padding: 32px 24px;
+    min-height: 360px;
+  }
+}
+
+/* ==========================================================================
+   Trending View Switcher & 2 New Display Modes (Image 2)
+   ========================================================================== */
+.trending-view-switch-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.trending-view-switch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.trending-view-switch-btn:hover {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.trending-view-switch-btn.is-active {
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.25), rgba(170, 124, 17, 0.15));
+  border-color: var(--gold);
+  color: var(--gold);
+  font-weight: 700;
+  box-shadow: 0 2px 10px rgba(212, 175, 55, 0.2);
+}
+
+/* Mode 2: 3D Curved Cylinder Wall */
+.trending-cylinder-view {
+  display: none;
+  position: relative;
+  width: 100%;
+  padding: 24px 0 40px;
+  perspective: 1200px;
+  overflow: hidden;
+}
+
+.trending-cylinder-view.is-active {
+  display: block;
+}
+
+.trending-cylinder-scene {
+  width: 100%;
+  min-height: 480px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  position: relative;
+}
+
+.trending-cylinder-track {
+  position: relative;
+  width: 220px;
+  height: 330px;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.cylinder-movie-card {
+  position: absolute;
+  inset: 0;
+  width: 220px;
+  height: 330px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #1a1a1d;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  transition: filter 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+  transform-origin: center center;
+  -webkit-box-reflect: below 10px linear-gradient(transparent, transparent 65%, rgba(0, 0, 0, 0.35));
+}
+
+.cylinder-movie-card:hover, .cylinder-movie-card.is-active {
+  border-color: var(--gold);
+}
+
+.cylinder-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cylinder-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.92) 0%, transparent 60%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 14px;
+}
+
+.cylinder-rank-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: linear-gradient(135deg, #d4af37, #aa7c11);
+  color: #111;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+}
+
+.cylinder-card-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cylinder-card-meta {
+  font-size: 12px;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cylinder-nav-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.cylinder-nav-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cylinder-nav-btn:hover {
+  background: var(--gold);
+  color: #111;
+  border-color: var(--gold);
+}
+
+/* Mode 3: Semi-Circle Arch Dial ("Gather here" style) */
+.trending-arch-view {
+  display: none;
+  position: relative;
+  width: 100%;
+  min-height: 540px;
+  padding: 20px 0 40px;
+  overflow: hidden;
+}
+
+.trending-arch-view.is-active {
+  display: block;
+}
+
+.trending-arch-stage {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  height: 520px;
+  margin: 0 auto;
+}
+
+.arch-center-card {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  max-width: 480px;
+  width: 90%;
+  z-index: 10;
+}
+
+.arch-center-rank {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.arch-center-title {
+  font-family: var(--serif);
+  font-size: clamp(28px, 3.8vw, 42px);
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 10px;
+  line-height: 1.15;
+}
+
+.arch-center-desc {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 0 0 18px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.arch-center-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.arch-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 9px 22px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.arch-btn-primary:hover {
+  background: var(--gold);
+  color: #111;
+  transform: translateY(-2px);
+}
+
+.arch-btn-preview {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--ink);
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.arch-btn-preview:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* Arch Tile Items */
+.arch-tile-item {
+  position: absolute;
+  width: 76px;
+  height: 104px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform-origin: center center;
+}
+
+.arch-tile-item:hover, .arch-tile-item.is-active {
+  transform: scale(1.18) !important;
+  border-color: var(--gold);
+  box-shadow: 0 12px 28px rgba(231, 185, 103, 0.4);
+  z-index: 15;
+}
+
+.arch-tile-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.arch-tile-rank {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  background: rgba(0, 0, 0, 0.75);
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+/* ==========================================================================
+   Quick Preview Modal
+   ========================================================================== */
+.hp-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.28s ease;
+}
+
+.hp-modal-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.hp-modal-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 1080px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--bg);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  transform: translateY(20px) scale(0.97);
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  padding: 24px 28px 36px;
+}
+
+.hp-modal-backdrop.is-open .hp-modal-dialog {
+  transform: translateY(0) scale(1);
+}
+
+/* Quick preview modal banner override (fits inside modal dialog) */
+.hp-modal-dialog .hp-hero-banner {
+  width: 100% !important;
+  left: auto !important;
+  right: auto !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  min-height: 380px !important;
+  border-radius: 16px !important;
+  overflow: hidden;
+}
+
+.hp-modal-close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 20;
+  transition: all 0.2s ease;
+}
+
+.hp-modal-close-btn:hover {
+  background: rgba(255, 255, 255, 0.28);
+  transform: rotate(90deg);
+}
+
+/* Trailer Player Modal */
+.hp-trailer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 1010;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.28s ease;
+}
+
+.hp-trailer-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.hp-trailer-box {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+}
+
+.hp-trailer-box video, .hp-trailer-box iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+/* Clean Normal Movie Title (No red/blue colors) */
+.hp-title-flash {
+  color: #ffffff;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.7);
+  animation: none;
+  filter: none;
+}
+
+/* Embedded Hero Video Banner */
+.hp-hero-banner.has-video-bg {
+  background-color: #05070a;
+}
+
+.hp-hero-video-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  opacity: 0.94;
+  filter: brightness(0.9) contrast(1.06);
+  pointer-events: none;
+}
+
+.hp-hero-banner.has-video-bg .hp-hero-overlay {
+  z-index: 2;
+  background: linear-gradient(to top, rgba(13, 17, 23, 0.98) 0%, rgba(13, 17, 23, 0.65) 45%, rgba(13, 17, 23, 0.28) 100%),
+              radial-gradient(circle at 80% 35%, rgba(0, 240, 255, 0.12) 0%, transparent 60%);
+}
+
+.hp-hero-banner.has-video-bg .hp-hero-content {
+  z-index: 3;
+}
+
+.hp-btn-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(18, 22, 30, 0.85);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all 0.2s ease;
+}
+
+.hp-btn-control:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: var(--gold);
+  color: var(--gold);
+  transform: translateY(-2px);
+}
+
+/* Video Hero Mask Bottom Fade */
+.hp-hero-video-bg {
+  mask-image: linear-gradient(to bottom, black 65%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 65%, transparent 100%);
+}
+
+/* Stills & Photos Section (Pinterest Style) */
+.hp-photos-section {
+  margin-top: 40px;
+  margin-bottom: 24px;
+}
+
+.hp-photos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.hp-photo-card {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hp-photo-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+  border-color: rgba(231, 185, 103, 0.3);
+}
+
+.hp-photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
